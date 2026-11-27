@@ -1,1 +1,0 @@
-CREATE DATABASE IF NOT EXISTS medpro_api;
