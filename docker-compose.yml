@@ -1,0 +1,27 @@
+services:
+  db:
+    image: mysql:8
+    container_name: mysql_medpro
+    environment:
+      MYSQL_ROOT_PASSWORD: 123456
+      MYSQL_DATABASE: medpro_api
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  app:
+    build: .
+    container_name: medpro_app
+    depends_on:
+      - db
+    environment:
+      DB_URL: jdbc:mysql://db:3306/medpro_api
+      DB_USER: root
+      DB_PASSWORD: 123456
+    ports:
+      - "8080:8080"
+    restart: on-failure
+
+volumes:
+  mysql_data:
